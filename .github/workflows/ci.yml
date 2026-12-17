@@ -69,7 +69,7 @@ jobs:
         run: python scripts/stamp_asset_version.py
 
       - name: Commit asset version stamp
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: stamp static asset cache version"
           commit_author: "github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
