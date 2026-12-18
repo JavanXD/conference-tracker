@@ -1,0 +1,23 @@
+name: Dependabot Auto-Merge
+
+# Runs once when a check suite completes on a Dependabot branch and calls the
+# shared zero-polling auto-merge workflow (no waiting loop).
+
+on:
+  check_suite:
+    types: [completed]
+
+# Least privilege by default; only the auto-merge job gets write access.
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    if: github.event.check_suite.conclusion == 'success' && startsWith(github.event.check_suite.head_branch, 'dependabot/')
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    uses: JavanXD/.github/.github/workflows/dependabot-auto-merge.yml@c4e2c09f989d34d8c0f879c8783caf1f65baa1e2 # main
+    with:
+      head_sha: ${{ github.event.check_suite.head_sha }}
